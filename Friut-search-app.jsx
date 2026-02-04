@@ -4,6 +4,32 @@ export function FruitsSearch() {
   const [query, setQuery] = useState('');
   const [results, setResults] = useState([]);
 
+  const fruits = [
+    'Apple',
+    'Apricot',
+    'Avocado',
+    'Banana',
+    'Blackberry',
+    'Blueberry',
+    'Cherry',
+    'Coconut',
+    'Fig',
+    'Grape',
+    'Kiwi',
+    'Lemon',
+    'Mango',
+    'Melon',
+    'Orange',
+    'Papaya',
+    'Peach',
+    'Pear',
+    'Pineapple',
+    'Plum',
+    'Raspberry',
+    'Strawberry',
+    'Watermelon'
+  ];
+
   function handleSubmit(e) {
     e.preventDefault();
   }
@@ -13,7 +39,12 @@ export function FruitsSearch() {
       setResults([]);
       return;
     }
-    
+
+    const filtered = fruits.filter(fruit =>
+      fruit.toLowerCase().includes(query.toLowerCase())
+    );
+
+    setResults(filtered);
   }, [query]);
 
   return (
